@@ -1,0 +1,21 @@
+# secrets / local env
+.env
+*.env
+*.pfx
+*.pem
+secrets/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# build output
+node_modules/
+dist/
+
+# OS / editor
+.DS_Store
+.vscode/
