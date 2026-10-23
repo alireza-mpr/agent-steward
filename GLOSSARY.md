@@ -7,6 +7,14 @@ Two rules keep this table honest:
 1. Every mapping is an **analogy**, not an exact equivalence. The last column says where the analogy breaks.
 2. A term is added the first time the project uses it, not before. If a row has no "breaks" note yet, it is unverified.
 
+## Contents
+
+- [Core identity objects](#core-identity-objects)
+- [Flows and delegation](#flows-and-delegation)
+- [Controls and lifecycle](#controls-and-lifecycle)
+- [Tooling](#tooling)
+- [MCP corner](#mcp-corner)
+
 ## Core identity objects
 
 | Analogy (OAuth2/OIDC/CDR) | Term (Entra / Agent ID) | Where the analogy breaks |
