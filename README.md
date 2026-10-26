@@ -94,7 +94,7 @@ src/guardian/   Guardian agent (Python)
 src/mcp/        MCP server (official Python SDK): tools, allow-list, approval gate
 src/worker/     Live worker timer loop (PowerShell)
 tests/          Offline policy tests + live auth-flow tests
-docs/           Reference (entra.md, infra.md), diagrams
+docs/           Reference (entra.md, infra.md, agent-id.md), diagrams
 GLOSSARY.md     Ubiquitous language: OAuth2/OIDC/CDR terms mapped to Entra Agent ID and MCP
 THREATMODEL.md  OWASP Agentic Top 10 x MAESTRO
 DESIGN-NOTES.md Written designs for out-of-scope patterns
