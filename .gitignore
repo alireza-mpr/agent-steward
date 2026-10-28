@@ -1,3 +1,6 @@
+# local guardian traces (they hold real tenant data)
+run*.txt
+
 # secrets / local env
 .env
 *.env
