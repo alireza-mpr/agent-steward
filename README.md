@@ -8,8 +8,8 @@ This project shows, end to end, how an autonomous agent can be **identified, aut
 
 ## Start here
 
-- **[Agent Steward architecture](docs/agent-steward-architecture.md):** how the guardian is built, and every shortcut it takes.
-- **[Agent architecture](docs/agent-architecture.md):** the enterprise design the guardian is compared with.
+- **[Agent Steward architecture](docs/agent-steward-architecture.md):** how the guardian is built, decision registry, and every shortcut it takes.
+  - **[Agent architecture](docs/agent-architecture.md):** the enterprise design the guardian is compared with.
 - **[Threat model](THREATMODEL.md):** each OWASP agentic risk, and how it is handled.
 - **[All documents](docs/):** the reference documents, in the `docs/` folder.
 - **[Delivery status](docs/delivery-status.md):** every requirement, its status, and its evidence.
