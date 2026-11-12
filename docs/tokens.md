@@ -145,7 +145,7 @@ CLI ──(Tc)──────────────────────
 docker compose run --rm token-claims graph
 ```
 
-The tool prints the claims, never the token itself, so its output cannot be replayed. The claims hold real tenant and object IDs, so redact them in any screenshot. For the setup, see [Local run: the sidecar](infra.md#local-run-the-sidecar).
+The tool prints the claims, never the token itself, so its output cannot be replayed. The claims hold real tenant and object IDs, so redact them before you share the output. For the setup, see [Local run: the sidecar](infra.md#local-run-the-sidecar).
 
 Two runs a few minutes apart showed the same `iat` and `exp`. So the sidecar caches the token and reuses it while it is valid. It does not ask Entra on every call.
 
