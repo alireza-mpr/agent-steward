@@ -82,7 +82,7 @@ flowchart LR
     Propose -. "traces, audit lines" .-> Tel["Telemetry<br/>Jaeger, Loki, Grafana"]
     Approve -.-> Tel
     API -.-> Tel
-```
+```ƒ
 
 ### The Agents
 
@@ -93,7 +93,11 @@ flowchart LR
 
 The project is built to the requirements below:
 
-_Legend: [✅] done, [▶️] in progress, [📄] design only, [✂️] cut._
+Legend: 
+- ✅: done
+- ▶️: in progress
+- 📄: design only
+- ✂️: out of scope
 
 ### Functional
 
@@ -123,10 +127,8 @@ _Legend: [✅] done, [▶️] in progress, [📄] design only, [✂️] cut._
 - [▶️] **NFR4 - Observability.** OpenTelemetry trace per guardian request. Three records are linked: the trace ID links the application trace to the audit line, and the token's ID (`uti`) links the audit line to the Entra sign-in log. (Per-step token count and cost estimation: optional.)
   - Not yet: the link to the Entra sign-in log. The trace ID never reaches Entra, so this link needs the token's ID in each audit line.
 - [▶️] **NFR5 - Reproducibility.** One `docker compose up` runs the app locally. Tenant setup is documented step by step and scripted as code: Bicep (Microsoft Graph Bicep extension) where the object type supports it, Microsoft Graph PowerShell for the rest.
-- [✅] **NFR6 - Repo hygiene.** No secrets, tenant IDs or real data in the repo.
-  - Cut: a gitleaks scan of the whole history, because it is not specific to agentic AI.
-- [✅] **NFR7 - Threat model.** Every OWASP Agentic Top 10 risk is marked mitigated, accepted or out of scope, with a reason, mapped to a MAESTRO layer, and pointing at the code or config that implements the control ([THREATMODEL.md](THREATMODEL.md)).
-- [▶️] **NFR8 - Tests.** Offline tests for all policy logic (allow-list, approval gate, token claim checks). One live test per auth flow.
+- [✅] **NFR6 - Threat model.** Every OWASP Agentic Top 10 risk is marked mitigated, accepted or out of scope, with a reason, mapped to a MAESTRO layer, and pointing at the code or config that implements the control ([THREATMODEL.md](THREATMODEL.md)).
+- [▶️] **NFR7 - Tests.** Offline tests for all policy logic (allow-list, approval gate, token claim checks). One live test per auth flow.
 
 Note:
 The evidence for each one is in [Delivery status](docs/delivery-status.md), and the shortcuts the guardian takes from the enterprise design (D1 to D6) are in [the architecture](docs/agent-steward-architecture.md#architectural-shortcuts-where-the-guardian-differs).
