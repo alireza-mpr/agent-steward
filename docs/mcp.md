@@ -5,6 +5,7 @@ This document is the hands-on reference for the guardian's MCP server: what MCP 
 ## Contents
 
 - [1. MCP in short](#1-mcp-in-short)
+  - [Why Build an MCP Server: Reuse](#why-build-an-mcp-server-reuse)
 - [2. On the wire](#2-on-the-wire)
   - [Capabilities and listChanged](#capabilities-and-listchanged)
   - [Tools: definitions, results and errors](#tools-definitions-results-and-errors)
@@ -24,10 +25,18 @@ This document is the hands-on reference for the guardian's MCP server: what MCP 
 
 - **Three roles:** The **host** is the AI application, here the guardian's harness. It holds one **client** for each server it talks to. The **server** offers the capabilities, here our MCP server.
 - **Three kinds of capability:**
-  - **Tools:** functions the *model* decides to call. Our server offers two.
+  - **Tools:** functions the *model* decides to call. Our server offers three.
   - **Resources:** data the *application* can read, such as files or records. Our server offers none.
   - **Prompts:** ready-made prompt templates that a *user (a human)* picks. Our server offers none.
 - **The model never talks to the server.** It only asks the harness for a tool, and the harness sends the request ([The agent loop](harness.md#1-the-agent-loop-in-action)).
+
+### Why Build an MCP Server: Reuse
+
+**In general:** one MCP server works with any MCP client. So a team that builds its tools as an MCP server can share its tools and context with other projects and developers. Their agents can then use those tools without new integration code, which makes their next agent faster to build. Without a shared protocol, each agent needs its own integration for each tool.
+
+- **What can be shared:** tools, and also context: resources (data the application reads) and prompts (templates a person picks).
+- **It works in both directions:** a team can publish its own server for others, and it can use other people's servers instead of writing those tools itself.
+- **A large open-source community:** the official [servers repository](https://github.com/modelcontextprotocol/servers) holds reference servers maintained by the MCP steering group. They are teaching examples, not production software, and its README points to community lists of many more servers. The [MCP Registry](https://modelcontextprotocol.io/registry/about), launched in preview on 8 September 2025, is a catalog of public servers: it stores their metadata, not their code ([announcement](https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/)).
 
 ## 2. On the wire
 
