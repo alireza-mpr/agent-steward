@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1430" height="595" viewBox="0 0 1430 595" role="img" aria-labelledby="title desc">
   <title id="title">How Agent Steward works</title>
-  <desc id="desc">The agent's part starts at Start, above Agent Steward. The approver's part starts at a second Start, above the approver. Three phases in a row, above Microsoft Entra. 1. Propose, autonomous: Agent Steward reads the agent details in Entra and checks every agent for five risks and reports them. Four are rule-based checks: dormant, orphan, expiring credential and excessive permissions. One is a heuristic check: a poisoned description. Each flagged agent gets a disable request, which waits as a pending disable request. 2. Decide: the approver lists the pending requests, reviews each proposed disable request, and approves or denies it. On deny, nothing changes. 3. Execute, on behalf of the approver: after an approval, the approver lends their rights with OBO, and Agent Steward disables the agent in Entra under its own identity, with the approver's rights. After a deny, the flow reaches End. After a disable, the flow reaches a second End.</desc>
+  <desc id="desc">The agent's part starts at Start, above Agent Steward. The approver's part starts at a second Start, above the approver. Three phases in a row, above Microsoft Entra. 1. Propose, autonomous: Agent Steward reads the agent details in Entra and checks every agent for five risks and reports them. Four are rule-based checks: dormant, orphan, expiring credential and excessive permissions. One is a heuristic check: a poisoned description. Each flagged agent gets a disable request, which waits as a pending disable request. 2. Decide: the approver lists the pending requests, reviews each proposed disable request, and approves or denies it. 3. Execute, on behalf of the approver: after an approval, the approver lends their rights with OBO, and Agent Steward disables the agent in Entra under its own identity, with the approver's rights. After a deny, the flow reaches End. After a disable, the flow reaches a second End.</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; dominant-baseline: central; text-anchor: middle; }
     .ink { fill: #334155; }
@@ -35,7 +35,7 @@
     <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
       <feDropShadow dx="1" dy="2" stdDeviation="1.5" flood-color="#64748b" flood-opacity="0.35"/>
     </filter>
-    <!-- A person icon, for the human's Start -->
+    <!-- A person icon, for the human actor -->
     <linearGradient id="person-fill" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#7ad6f2"/>
       <stop offset="1" stop-color="#2b9fd0"/>
@@ -55,23 +55,21 @@
   <text class="phase phase-propose" x="205" y="28">1. PROPOSE</text>
   <text class="ink label" x="205" y="52"><tspan font-weight="600">Actor:</tspan> Agent Steward (Autonomous)</text>
   <text class="phase phase-decide" x="800" y="28">2. DECIDE</text>
-  <text class="ink label" x="800" y="52"><tspan font-weight="600">Actor:</tspan> Approver (Human)</text>
+  <text class="ink label end" x="750" y="52" font-weight="600">Actor:</text>
+  <use href="#person" x="754" y="44" width="16" height="16"/>
+  <text class="ink label start" x="774" y="52">Human (Approver)</text>
   <text class="phase phase-execute" x="1135" y="28">3. EXECUTE</text>
   <text class="ink label" x="1135" y="52"><tspan font-weight="600">Actor:</tspan> Agent Steward</text>
   <text class="ink label" x="1135" y="72">(on behalf of the approver)</text>
 
   <!-- Start of the propose phase: the agent begins its scan -->
   <rect class="flow-start" x="155" y="72" width="100" height="46" rx="10"/>
-  <text class="box-text" x="205" y="87">Start</text>
-  <text class="ink small" x="205" y="106">(Agent)</text>
+  <text class="box-text" x="205" y="95">Start</text>
   <path class="line" d="M205,118 V136" marker-end="url(#arrow)"/>
 
   <!-- Start of the decide phase: the approver comes in -->
-  <rect class="flow-start" x="730" y="72" width="140" height="46" rx="10"/>
-  <text class="box-text" x="800" y="87">Start</text>
-  <text class="ink small start" x="749" y="106">(</text>
-  <use href="#person" x="754" y="98" width="16" height="16"/>
-  <text class="ink small start" x="772" y="106">Human review)</text>
+  <rect class="flow-start" x="750" y="72" width="100" height="46" rx="10"/>
+  <text class="box-text" x="800" y="95">Start</text>
   <path class="line" d="M800,118 V156" marker-end="url(#arrow)"/>
 
   <!-- The diagram body sits lower, to make room for the approver's Start -->
@@ -116,8 +114,6 @@
 
   <path class="line" d="M800,190 V252" marker-end="url(#arrow)"/>
   <text class="ink label start" x="814" y="221">❌ denies</text>
-  <rect class="calm" x="720" y="256" width="160" height="40" rx="6"/>
-  <text class="box-text" x="800" y="276">Nothing changes</text>
 
   <!-- Decide to Execute: the approval and the approver's rights -->
   <path class="line" d="M900,150 H1016" marker-end="url(#arrow)"/>
@@ -125,10 +121,9 @@
   <text class="ink small" x="958" y="166">approver lends</text>
   <text class="ink small" x="958" y="180">their rights</text>
 
-  <!-- End after a deny, below "Nothing changes" -->
-  <path class="line" d="M800,296 V332" marker-end="url(#arrow)"/>
-  <rect class="flow-end" x="750" y="336" width="100" height="40" rx="10"/>
-  <text class="box-text" x="800" y="356">End</text>
+  <!-- End after a deny, straight below the review -->
+  <rect class="flow-end" x="750" y="256" width="100" height="40" rx="10"/>
+  <text class="box-text" x="800" y="276">End</text>
 
   <!-- End after a disable, right of the execute box -->
   <path class="line" d="M1270,150 H1306" marker-end="url(#arrow)"/>
